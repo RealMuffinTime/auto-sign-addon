@@ -1,5 +1,7 @@
 package tk.muffintime.autoSignAddon;
 
+import meteordevelopment.meteorclient.gui.tabs.Tabs;
+import meteordevelopment.meteorclient.systems.Systems;
 import net.fabricmc.loader.api.FabricLoader;
 import tk.muffintime.autoSignAddon.modules.AutoSign;
 import com.mojang.logging.LogUtils;
@@ -7,6 +9,8 @@ import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import org.slf4j.Logger;
+import tk.muffintime.autoSignAddon.timeVariables.TimeVariables;
+import tk.muffintime.autoSignAddon.timeVariables.TimeVariablesTab;
 
 public class AutoSignAddon extends MeteorAddon {
     public static final Logger LOG = LogUtils.getLogger();
@@ -14,9 +18,15 @@ public class AutoSignAddon extends MeteorAddon {
 
     @Override
     public void onInitialize() {
-        LOG.info("Initializing Auto Sign AutoSignAddon");
+        LOG.info("Initializing Auto Sign Addon");
 
-        // Modules
+        // System
+        Systems.add(new TimeVariables());
+
+        // Tab
+        Tabs.add(new TimeVariablesTab());
+
+        // Module
         Modules.get().add(new AutoSign());
     }
 

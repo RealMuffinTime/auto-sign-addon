@@ -7,8 +7,11 @@
   "authors": [
     "RealMuffinTime"
   ],
+  "license": "MIT",
   "contact": {
-    "sources": "https://github.com/RealMuffinTime/auto-sign-addon"
+    "sources": "https://github.com/RealMuffinTime/auto-sign-addon",
+    "issues": "https://github.com/RealMuffinTime/auto-sign-addon/issues",
+    "discord": "https://discord.gg/Da9haye"
   },
   "icon": "assets/template/icon.png",
   "environment": "client",
@@ -17,9 +20,6 @@
       "tk.muffintime.autoSignAddon.AutoSignAddon"
     ]
   },
-  "mixins": [
-    "addon-template.mixins.json"
-  ],
   "custom": {
     "meteor-client:color": "225,25,25",
     "modmenu": {
